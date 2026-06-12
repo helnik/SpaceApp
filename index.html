@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Διαδραστική εφαρμογή που διδάσκει μικρά παιδιά για το ηλιακό σύστημα και το σύμπαν." />
+  <title>Ταξίδι στο Διάστημα 🚀</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Starry animated background -->
+  <div class="stars" id="stars" aria-hidden="true"></div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <button class="icon-btn" id="homeBtn" title="Αρχική" aria-label="Πήγαινε στην αρχική">🏠</button>
+    <h1 class="app-title">🚀 Ταξίδι στο Διάστημα</h1>
+    <button class="icon-btn" id="soundBtn" title="Ήχος" aria-label="Ενεργοποίηση ή απενεργοποίηση ήχου" aria-pressed="true">🔊</button>
+  </header>
+
+  <main id="app">
+
+    <!-- ===================== HOME / SOLAR SYSTEM ===================== -->
+    <section class="screen active" id="screen-home" aria-label="Το Ηλιακό Σύστημα">
+      <div class="intro">
+        <h2 class="screen-title">Καλώς ήρθες, μικρέ εξερευνητή! 👋</h2>
+        <p class="screen-sub">Άγγιξε τον Ήλιο ή έναν πλανήτη που γυρίζει για να μάθεις γι' αυτόν!</p>
+      </div>
+
+      <!-- Κινούμενο ηλιακό σύστημα με τροχιές -->
+      <div class="orbit-system" id="orbitSystem" role="list" aria-label="Πλανήτες σε τροχιά γύρω από τον Ήλιο">
+        <!-- Sun + orbits injected by JS -->
+      </div>
+
+      <div class="home-actions">
+        <button class="big-btn green huge" id="goJourney">🚀 Ταξίδι με τον πύραυλο</button>
+        <button class="big-btn purple" id="goUniverse">🌌 Εξερεύνησε το Σύμπαν</button>
+      </div>
+    </section>
+
+    <!-- ===================== DETAIL VIEW ===================== -->
+    <section class="screen" id="screen-detail" aria-label="Λεπτομέρειες ουράνιου σώματος">
+      <div class="detail-wrap">
+        <div class="detail-visual">
+          <div class="planet-stage" id="detailPlanet"></div>
+        </div>
+        <div class="detail-info">
+          <h2 class="detail-name" id="detailName">—</h2>
+          <p class="detail-text" id="detailText">—</p>
+          <ul class="fact-list" id="factList"></ul>
+          <div class="detail-actions">
+            <button class="big-btn green" id="speakBtn">🔊 Πες το ξανά</button>
+            <button class="big-btn" id="prevBtn">⬅️ Προηγούμενο</button>
+            <button class="big-btn" id="nextBtn">Επόμενο ➡️</button>
+          </div>
+        </div>
+      </div>
+      <button class="big-btn yellow back-btn" id="backHome">↩️ Πίσω στους πλανήτες</button>
+    </section>
+
+    <!-- ===================== UNIVERSE VIEW ===================== -->
+    <section class="screen" id="screen-universe" aria-label="Το Σύμπαν">
+      <div class="intro">
+        <h2 class="screen-title">🌌 Το Μεγάλο Σύμπαν</h2>
+        <p class="screen-sub">Διάλεξε κάτι για να το εξερευνήσεις!</p>
+      </div>
+      <div class="card-grid" id="universeGrid" role="list"></div>
+      <button class="big-btn yellow back-btn" id="backHome2">↩️ Πίσω στο ηλιακό σύστημα</button>
+    </section>
+
+    <!-- ===================== ROCKET JOURNEY ===================== -->
+    <section class="screen" id="screen-journey" aria-label="Ταξίδι με τον πύραυλο">
+      <div class="journey-progress" id="journeyProgress" aria-hidden="true"></div>
+
+      <div class="journey-scene" id="journeyScene">
+        <div class="journey-rocket" id="journeyRocket" aria-hidden="true">🚀</div>
+        <div class="journey-emoji" id="journeyEmoji">🌍</div>
+      </div>
+
+      <div class="journey-info">
+        <p class="journey-distance" id="journeyDistance">—</p>
+        <h2 class="journey-name" id="journeyName">—</h2>
+        <p class="journey-text" id="journeyText">—</p>
+        <ul class="fact-list" id="journeyFacts"></ul>
+      </div>
+
+      <div class="journey-controls">
+        <button class="big-btn" id="journeyPrev">⬅️ Πίσω</button>
+        <button class="big-btn green" id="journeySpeak">🔊 Πες το ξανά</button>
+        <button class="big-btn yellow" id="journeyNext">Μπροστά 🚀</button>
+      </div>
+      <button class="big-btn purple back-btn" id="journeyExit">🏠 Τέλος ταξιδιού</button>
+    </section>
+
+  </main>
+
+  <!-- Start overlay (needed to unlock audio on first user gesture) -->
+  <div class="overlay" id="startOverlay">
+    <div class="overlay-card">
+      <div class="overlay-rocket">🚀</div>
+      <h2>Ταξίδι στο Διάστημα</h2>
+      <p>Μάθε για τους πλανήτες, τη Γη και το σύμπαν!</p>
+      <button class="big-btn green huge" id="startBtn">▶️ Ξεκίνα!</button>
+      <p class="overlay-tip">🔊 Άνοιξε την ένταση για να ακούσεις την αφήγηση</p>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
